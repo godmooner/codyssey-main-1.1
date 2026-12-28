@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <title>하늘의 포트폴리오</title>
+    <link rel="stylesheet" href="css/style.css">
   </head>
   <body>
     <header>
@@ -20,12 +21,13 @@
  <main>
       <section id="hero">
         <h1> 안녕하세요, 하늘입니다</h1>
-        <a href="#projects">프로젝트 보기</a>
+        <a class="btn" href="#projects">프로젝트 보기</a>
+        <a class="btn" href="#contact">연락하기</a>
       </section>
 
       <section id="about">
         <h2>About</h2>
-        <img src="images/profile.jpg" alt="하늘의 프로필 사진">
+        <img class="profile" src="images/profile.jpg" alt="하늘의 프로필 사진">
         <p>KAIST에서 바이오뇌공학과 전자공학을 공부하고 있습니다.</p>
       </section>
 
@@ -55,7 +57,7 @@
           <label for="message">메시지</label>
           <textarea id="message" name="message"></textarea>
 
-          <button type="submit">보내기</button>
+          <button class="btn" type="submit">보내기</button>
         </form>
       </section>
 

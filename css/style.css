@@ -1,0 +1,76 @@
+.profile {
+  width: 200px;
+}
+
+body {
+  font-family: sans-serif;
+  line-height: 1.6;
+}
+
+nav ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header a {
+  color: #222222;
+  text-decoration: none;
+}
+
+:root {
+  --bg: #ffffff;
+  --text: #222222;
+  --accent: #2f6fed;
+}
+
+body {
+  font-family: sans-serif;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+[data-theme="dark"] {
+  --bg: #15181e;
+  --text: #f0f0f0;
+  --accent: #7aa5ff;
+}
+
+section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 80px 20px;
+}
+
+#hero {
+  text-align: center;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--bg);
+  text-decoration: none;
+}
+
+.btn {
+  transition: transform 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
