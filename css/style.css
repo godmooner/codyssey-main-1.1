@@ -155,6 +155,17 @@ header.scrolled {
   transform: translateY(0);
 }
 
+.error {
+  margin: 0;
+  color: #d93025;
+  font-size: 14px;
+}
+
+.success {
+  margin: 0;
+  color: #1e8e3e;
+}
+
 @media (min-width: 768px) {
   .menu-btn {
     display: none;
