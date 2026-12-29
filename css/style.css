@@ -2,12 +2,14 @@
   --bg: #ffffff;
   --text: #222222;
   --accent: #2f6fed;
+  --soft: #e8efff;
 }
 
 [data-theme="dark"] {
   --bg: #15181e;
   --text: #f0f0f0;
   --accent: #7aa5ff;
+  --soft: #262d3a;
 }
 
 html {
@@ -130,6 +132,21 @@ nav ul {
   margin: 0;
   padding: 12px 0;
   list-style: none;
+}
+
+header.scrolled {
+  background: var(--soft);
+}
+
+.top-btn {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+}
+
+.top-btn.show {
+  display: block;
 }
 
 @media (min-width: 768px) {
