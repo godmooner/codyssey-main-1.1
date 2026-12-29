@@ -3,6 +3,8 @@
   --text: #222222;
   --accent: #2f6fed;
   --soft: #e8efff;
+  --font: sans-serif;
+  --space: 20px;
 }
 
 [data-theme="dark"] {
@@ -19,7 +21,7 @@ html {
 
 body {
   margin: 0;
-  font-family: sans-serif;
+  font-family: var(--font);
   line-height: 1.6;
   background: var(--bg);
   color: var(--text);
@@ -33,7 +35,7 @@ header {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  padding: 12px 20px;
+  padding: 12px var(--space);
   background: var(--bg);
 }
 
@@ -45,7 +47,7 @@ header a {
 section {
   max-width: 960px;
   margin: 0 auto;
-  padding: 80px 20px;
+  padding: 80px var(--space);
 }
 
 #hero {
@@ -59,8 +61,10 @@ section {
 .btn {
   display: inline-block;
   padding: 12px 24px;
+  border: none;
   border-radius: 8px;
   background: var(--accent);
+  font: inherit;
   color: var(--bg);
   text-decoration: none;
   transition: transform 0.2s;
@@ -86,11 +90,11 @@ textarea {
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
+  gap: var(--space);
 }
 
 .card {
-  padding: 20px;
+  padding: var(--space);
   border-radius: 12px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
   transition: transform 0.2s;
