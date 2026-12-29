@@ -100,3 +100,54 @@ form.addEventListener('input', (event) => {
   renderErrors();
   successMsg.textContent = '';
 });
+
+const cards = document.querySelector('.cards');
+const API_URL = 'https://api.github.com/users/godmooner/repos?sort=updated&per_page=12';
+let projects = { status: 'loading', repos: [] };
+
+const createCard = ({ name, description, html_url, stargazers_count, language }) => `
+  <article class="card">
+    <h3><a href="${html_url}">${name}</a></h3>
+    <p>${description || '설명이 없습니다.'}</p>
+    <p>⭐ ${stargazers_count} · ${language || '기타'}</p>
+  </article>
+`;
+
+const renderProjects = () => {
+  const { status, repos } = projects;
+
+  if (status === 'loading') {
+    cards.innerHTML = '<p>로딩 중...</p>';
+  } else if (status === 'error') {
+    cards.innerHTML = `
+      <p>프로젝트를 불러올 수 없습니다.</p>
+      <button class="btn retry-btn" type="button">다시 시도</button>
+    `;
+    document.querySelector('.retry-btn').addEventListener('click', loadProjects);
+  } else if (repos.length === 0) {
+    cards.innerHTML = '<p>표시할 프로젝트가 없습니다.</p>';
+  } else {
+    cards.innerHTML = repos.map((repo) => createCard(repo)).join('');
+  }
+};
+
+const loadProjects = async () => {
+  projects = { status: 'loading', repos: [] };
+  renderProjects();
+
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) {
+      throw new Error(`GitHub API 오류: ${response.status}`);
+    }
+    const data = await response.json();
+    projects = { status: 'success', repos: data.filter((repo) => !repo.fork) };
+  } catch (error) {
+    console.error(error);
+    projects = { status: 'error', repos: [] };
+  }
+
+  renderProjects();
+};
+
+loadProjects();

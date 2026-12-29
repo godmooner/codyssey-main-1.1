@@ -28,6 +28,7 @@ body {
 header {
   position: sticky;
   top: 0;
+  z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -97,6 +98,14 @@ textarea {
 
 .card:hover {
   transform: translateY(-4px);
+}
+
+.card a {
+  color: var(--accent);
+}
+
+.retry-btn {
+  justify-self: start;
 }
 
 .menu-btn,
