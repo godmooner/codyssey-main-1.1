@@ -37,3 +37,15 @@ window.addEventListener('scroll', () => {
 topBtn.addEventListener('click', () => {
   window.scrollTo({ top: 0 });
 });
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.fade').forEach((section) => {
+  observer.observe(section);
+});
