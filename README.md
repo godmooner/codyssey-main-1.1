@@ -4,15 +4,9 @@
 
 HTML, CSS, JavaScript만으로 만든 반응형 포트폴리오 사이트다. 외부 라이브러리는 사용하지 않았다. GitHub API로 내 저장소 목록을 불러와서 Projects 섹션에 카드로 보여준다.
 
-- 배포 URL: https://godmooner.github.io/codyssey-main-1.1/
-- 저장소: https://github.com/godmooner/codyssey-main-1.1
+- 배포 URL: [https://godmooner.github.io/codyssey-main-1.1/](https://godmooner.github.io/codyssey-main-1.1/)
+- 저장소: [https://github.com/godmooner/codyssey-main-1.1](https://github.com/godmooner/codyssey-main-1.1)
 - 환경: macOS, Apple Silicon, VS Code, Live Server, Chrome
-
-| 언어 | 역할 | 다크 모드에서 하는 일 |
-| --- | --- | --- |
-| HTML | 뼈대 | 🌙 버튼이 있다 |
-| CSS | 옷 | dark일 때는 이런 색이다 |
-| JavaScript | 근육 | 누르면 dark로 바꾼다 |
 
 ## 2. 실행 방법
 
@@ -82,7 +76,7 @@ HTML은 HyperText Markup Language, 글에 이름표를 붙이는 언어다. `<h1
 <section id="about">
 ```
 
-`href`가 목적지를 적고, `id`가 이름표를 달고 있으면, 브라우저가 둘을 맞춰서 이동시켜준다. 도착지(`id`)는 하나지만 출발지(`href`)는 여러 개 만들 수 있다. Hero의 "프로젝트 보기", "연락하기"도 같은 방식이다.
+`href`가 목적지를 적고, `id`가 이름표를 달고 있으면, 브라우저가 둘을 맞춰서 이동시켜준다. Hero의 "프로젝트 보기", "연락하기"도 같은 방식으로 연결했다.
 
 `#`을 빼고 `href="about"`이라고 써봤더니 `Cannot GET /about`이 나왔다. 페이지 안에서 찾는 게 아니라 서버에서 `about`이라는 다른 페이지를 찾기 때문이다.
 
@@ -103,8 +97,6 @@ CSS는 Cascading Style Sheets다. 아래 한 줄로 디자인 규칙이 적힌 `
 ```html
 <link rel="stylesheet" href="css/style.css">
 ```
-
-파일을 나누면 구조(HTML)와 생김새(CSS)를 따로 고칠 수 있다.
 
 특정 요소만 꾸미려면 `id`를 써도 되지만, `id`는 한 페이지에 하나만 쓸 수 있다. 버튼 여러 개를 같은 모양으로 꾸밀 때도 쓸 수 있는 `class`를 사용했다. 이동할 곳은 `id`, 꾸밀 것은 `class`로 나눴다.
 
@@ -141,7 +133,6 @@ CSS는 Cascading Style Sheets다. 아래 한 줄로 디자인 규칙이 적힌 `
   --bg: #ffffff;
   --text: #222222;
 }
-
 [data-theme="dark"] {
   --bg: #15181e;
   --text: #f0f0f0;
@@ -154,7 +145,7 @@ CSS는 Cascading Style Sheets다. 아래 한 줄로 디자인 규칙이 적힌 `
 
 좁은 화면을 기본으로 쓰고, 넓은 화면일 때의 규칙을 `@media (min-width: 768px)`로 덧붙였다. 좁은 화면에서는 메뉴를 숨기고 ☰ 버튼만 보여준다.
 
-`@media`는 파일 아래쪽에 둬야 한다. 다른 조건이 같으면 CSS는 아래에 쓴 게 이긴다. `@media`가 맨 위에 있으면 "넓으니까 메뉴를 보여줘"를 읽은 다음 "메뉴를 숨겨"를 읽어서, 넓은 화면에서도 메뉴가 안 나온다. 파이썬에서 `x = 1` 다음에 `x = 2`를 쓰면 `x`가 2인 것과 같다.
+`@media`는 파일 아래쪽에 둬야 한다. 다른 조건이 같으면 CSS는 아래에 쓴 게 이긴다. `@media`가 맨 위에 있으면 "넓으니까 메뉴를 보여줘"를 읽은 다음 "메뉴를 숨겨"를 읽어서, 넓은 화면에서도 메뉴가 안 나온다.
 
 ### 4.8 JavaScript 연결과 이벤트
 
@@ -164,12 +155,17 @@ CSS는 Cascading Style Sheets다. 아래 한 줄로 디자인 규칙이 적힌 `
 
 `js` 폴더의 `main.js`를 불러온다. `defer`는 미룬다는 뜻으로, 버튼이 생기기도 전에 버튼을 찾다가 실패하는 에러를 막아준다.
 
-모든 기능은 **찾고 → 기다리고 → 바꾼다**의 순서다.
+| 언어 | 역할 | 다크 모드에서 하는 일 |
+| --- | --- | --- |
+| HTML | 뼈대 | 🌙 버튼이 있다 |
+| CSS | 옷 | dark일 때는 이런 색이다 |
+| JavaScript | 근육 | 누르면 dark로 바꾼다 |
+
+메뉴 버튼을 찾고, 클릭했을 때 `nav`의 class가 바뀌도록 했다.
 
 ```js
 const menuBtn = document.querySelector('.menu-btn');
 const nav = document.querySelector('nav');
-
 menuBtn.addEventListener('click', () => {
   nav.classList.toggle('active');
 });
@@ -177,14 +173,13 @@ menuBtn.addEventListener('click', () => {
 
 `querySelector`로 요소를 찾고, `addEventListener`로 클릭을 기다렸다가, `classList`로 이름표를 바꾼다. 모양은 `nav.active`라는 CSS 규칙이 바꿔준다.
 
-화면이 바로 바뀌는 건 새로고침이 아니다. 브라우저가 HTML을 읽고 메모리에 만들어둔 객체(DOM)를 JavaScript가 고치면, 브라우저가 바뀐 부분만 다시 그린다.
+JavaScript에서 DOM을 고치면 페이지를 새로고침하지 않고도 화면을 바꿀 수 있다.
 
 ### 4.9 다크 모드 — 값과 화면은 별개
 
 ```js
 let theme = localStorage.getItem('theme') || 'light';
 document.documentElement.dataset.theme = theme;
-
 themeBtn.addEventListener('click', () => {
   theme = theme === 'light' ? 'dark' : 'light';
   document.documentElement.dataset.theme = theme;
@@ -194,7 +189,7 @@ themeBtn.addEventListener('click', () => {
 
 새로고침하면 변수는 처음 값으로 돌아간다. 그래서 브라우저 안의 작은 저장소인 `localStorage`에 테마를 저장하고, 페이지가 열릴 때 다시 꺼낸다.
 
-둘째 줄을 지우고 다크 모드에서 새로고침한 뒤 버튼을 눌러보니, 첫 번째 클릭에는 화면이 그대로였고 두 번째 클릭에 바뀌었다. `theme` 값은 `dark`인데 화면에는 반영되지 않은 채로 시작했기 때문이다. 값을 바꾸는 것과 화면을 바꾸는 것은 별개라서 항상 같이 해줘야 한다.
+둘째 줄을 지우고 다크 모드에서 새로고침한 뒤 버튼을 눌러보니, 첫 번째 클릭에는 화면이 그대로였고 두 번째 클릭에 바뀌었다. `theme` 값은 `dark`인데 화면에는 반영되지 않은 채로 시작했기 때문이다. `theme`의 값을 바꾸더라도 화면에 직접 반영하지 않으면 색상은 바뀌지 않는다.
 
 ### 4.10 스크롤 반응과 애니메이션
 
@@ -226,7 +221,7 @@ window.addEventListener('scroll', () => {
 const { name, email, message } = Object.fromEntries(new FormData(form));
 ```
 
-폼에 적힌 값을 모아서 세 값을 한 번에 꺼낸다. 이걸 구조분해 할당이라고 한다.
+구조분해 할당으로 폼에 적힌 세 값을 한 번에 꺼낸다.
 
 ### 4.12 GitHub API — 프로젝트 목록
 
@@ -256,14 +251,6 @@ const data = await response.json();
 `fetch`는 403을 받아도 에러로 처리하지 않는다. 그래서 `response.ok`를 확인하고 직접 에러를 낸다. 그러면 `catch`에서 상태를 `error`로 바꾼다.
 
 받아온 목록은 `filter`로 fork한 저장소를 빼고, `map`으로 하나씩 카드 HTML로 바꾼다.
-
-### 4.13 이벤트 → 상태 → 화면
-
-| 이벤트 | 상태 | 화면 |
-| --- | --- | --- |
-| 다크 모드 버튼 클릭 | `theme` | 전체 색상 변경 |
-| 페이지 열기, 다시 시도 클릭 | `projects` | 로딩, 카드, 에러, 빈 화면 중 하나 표시 |
-| 폼 제출, 입력 | `errors` | 에러 메시지 표시·숨김 |
 
 ## 5. 문제 해결 기록
 
